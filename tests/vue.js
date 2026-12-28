@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert')
 (async()=>{const srv=require('http').createServer((q,r)=>{const f='../site'+(q.url==='/'?'/index.html':q.url);fs.existsSync(f)?(r.setHeader('content-type',/js$/.test(f)?'text/javascript':/txt$/.test(f)?'text/plain':'text/html'),r.end(fs.readFileSync(f))):(r.statusCode=404,r.end())}).listen(8123);
 const b=await chromium.launch(),O='/tmp/claude-0/s/671284488127/scratchpad/';
 const mk=async(w,h,s)=>{const p=await b.newPage({viewport:{width:w,height:h},colorScheme:s||'light'});p.setDefaultTimeout(5000);p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log('console',m.text()));
-await p.route('**/fflate*/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('node_modules/fflate/umd/index.js')}));await p.route('**/fonts.g*/**',r=>r.abort());return p};
+await p.route('**/fflate*/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('node_modules/fflate/umd/index.js')}));return p};
 const bureau=async()=>{let p=await mk(1300,860);await p.goto('http://localhost:8123/demo.html');await p.waitForTimeout(1500);await p.screenshot({path:O+'1.png'});
 await p.click('#b-envoyer');await p.waitForTimeout(600);assert.equal(await p.locator('.msg').count(),3);
 await p.fill('#reponse','le {date}');assert(await p.isDisabled('#b-envoyer'));

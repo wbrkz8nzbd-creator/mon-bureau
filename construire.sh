@@ -12,10 +12,7 @@ python3 - <<'P'
 import re
 s=open('app/index.html').read()
 csp='''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; connect-src 'self' https://*.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">\n'''
-css='''#porte{position:fixed;inset:0;z-index:8;background:var(--plan);display:grid;place-items:center;padding:16px;overflow:auto}
-#porte>div{background:var(--bg);border:1px solid var(--ink);padding:32px;width:min(460px,100%);display:grid;gap:14px}
-#porte form{display:grid;gap:8px}#porte .erreur{padding:0}#porte .erreur:empty{display:none}#porte a{color:inherit}
-</style>'''
+css=open('web/porte.css').read()+'</style>'
 s=s.replace('<title>',csp+'<title>',1).replace('</style>',css,1)
 s=s.replace('google.script.run.with','PONT.with',1)
 s=s.replace('<script>\n{','<script src="https://accounts.google.com/gsi/client" async></script>\n<script src="config.js"></script><script src="connexion.js"></script>\n<script>\n{',1)

@@ -1,29 +1,32 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon bureau</title>
-<meta name="claude:search" content="Démo et guide d'installation de Mon bureau, un tableau de bord professionnel en français : réponses Gmail prêtes à envoyer, to do reliée à l'agenda, mise à jour groupée de versions PowerPoint. On essaie la démo avec des données fictives, puis on copie deux fichiers dans Google Apps Script. Page blanche, noire et jaune.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<meta name="claude:search" content="Démo et guide d'installation de Mon bureau, un tableau de bord professionnel en français : réponses Gmail prêtes à envoyer, to do reliée à l'agenda, mise à jour groupée de versions PowerPoint. On essaie la démo avec des données fictives, puis on copie deux fichiers dans Google Apps Script. Page pastel rose et lilas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f1);--sub:light-dark(#5c5c58,#b0b0a9);--plan:light-dark(#d8d8d4,#30302e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--ink:#4a2140;--sub:#79546c;--plan:#ffeaf1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-.b{padding:clamp(24px,4vw,56px) max(4vw,16px)}.i{max-width:1240px;margin:auto}
-h1,h2,h3{font-weight:500;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:20px;margin-bottom:6px}
-p{margin:8px 0;max-width:68ch}.s{color:var(--sub);font-size:15px}
-.plan{background:var(--plan)}iframe{display:block;width:100%;height:min(820px,88vh);border:1px solid var(--ink);background:var(--bg)}
-a{color:inherit}
-button{font:inherit;font-weight:600;min-height:48px;padding:10px 20px;border:0;background:#ffe600;color:#111;cursor:pointer;margin:8px 0}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-ol{list-style:none;padding:0;margin:28px 0 0;counter-reset:e}
-li.e{counter-increment:e;display:grid;grid-template-columns:56px minmax(0,1fr);border-top:1px solid var(--ink);padding:22px 0}
-li.e::before{content:counter(e);font-size:32px;line-height:1}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;margin-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+.b{padding:clamp(28px,4vw,56px) max(4vw,16px)}.i{max-width:1100px;margin:auto}
+.b:first-child{background:#ffc2d6}
+h1,h2,h3{font-family:"Fredoka","Quicksand",system-ui,sans-serif;font-weight:500;line-height:1.15;margin:0}h1{font-size:clamp(36px,5vw,50px)}h2{font-size:clamp(28px,4vw,36px)}h3{font-size:22px;margin-bottom:6px}
+p{margin:8px 0;max-width:68ch}.s{color:#5f3753;font-size:15px}
+.plan{background:#e9dfff}iframe{display:block;width:100%;height:min(820px,88vh);border:0;border-radius:28px;background:#ffeaf1}
+a{color:#a92157;font-weight:700}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 24px;border:0;border-radius:99px;background:#c42d68;color:#fff;cursor:pointer;margin:8px 0}
+:focus-visible{outline:3px solid #8a5cd6;outline-offset:2px}
+ol{list-style:none;padding:0;margin:28px 0 0;counter-reset:e;display:grid;gap:14px}
+li.e{counter-increment:e;display:grid;grid-template-columns:62px minmax(0,1fr);background:#fff;border-radius:28px;padding:24px}
+li.e::before{content:counter(e);font:600 22px/44px "Fredoka",sans-serif;width:44px;height:44px;border-radius:50%;text-align:center;background:#ffd0df}
+li.e:nth-child(3n+2)::before{background:#ddcffc}li.e:nth-child(3n)::before{background:#ffdcbf}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px}.duo>div{background:#fff;border-radius:24px;padding:22px 24px}
+.b:last-of-type:not(.plan){background:#ffeaf1}
 textarea{width:100%;height:120px;font:13px/1.4 monospace;margin-top:8px}
+@media(max-width:600px){li.e{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}}
 </style></head><body>
 <div class="b" style="padding-bottom:20px"><div class="i"><h1>Mon bureau</h1><p>Essayez la démo ci-dessous, puis installez l’application dans votre compte Google pro.</p><p class="s">Dans la démo, tout est fictif : aucun message ne part et rien n’est conservé.</p></div></div>
 <div class="b plan" style="padding-block:24px"><div class="i"><iframe src="demo.html" title="Démo de Mon bureau"></iframe></div></div>
-<div class="b"><div class="i"><h2>Installer avec le bon compte Google</h2><p>À faire une seule fois, sur un ordinateur. Dans votre navigateur, soyez connecté·e uniquement au compte pro (une fenêtre privée évite de confondre les comptes).</p>
+<div class="b" style="background:#ffeaf1"><div class="i"><h2>Installer avec le bon compte Google</h2><p>À faire une seule fois, sur un ordinateur. Dans votre navigateur, soyez connecté·e uniquement au compte pro (une fenêtre privée évite de confondre les comptes).</p>
 <ol>
 <li class="e"><div><h3>Créer le projet</h3><p>Ouvrez <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> et créez un nouveau projet. Cliquez sur son titre et nommez-le « Mon bureau ».</p></div></li>
 <li class="e"><div><h3>Coller les deux fichiers</h3><p>Dans <b>Code.gs</b>, effacez tout, puis collez le premier fichier.</p><button data-f="code.txt">Copier le fichier Code</button><p>À gauche, à côté de « Fichiers », cliquez sur <b>+</b> puis <b>HTML</b>. Nommez-le exactement <b>index</b>, effacez son contenu et collez le second fichier. Enregistrez avec Ctrl + S (Cmd + S sur Mac).</p><button data-f="page.txt">Copier le fichier index</button></div></li>
