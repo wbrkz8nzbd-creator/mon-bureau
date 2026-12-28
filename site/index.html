@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon bureau</title>
+<meta name="claude:search" content="Démo et guide d'installation de Mon bureau, un tableau de bord professionnel en français : réponses Gmail prêtes à envoyer, to do reliée à l'agenda, mise à jour groupée de versions PowerPoint. On essaie la démo avec des données fictives, puis on copie deux fichiers dans Google Apps Script. Page blanche, noire et jaune.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f1);--sub:light-dark(#5c5c58,#b0b0a9);--plan:light-dark(#d8d8d4,#30302e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.b{padding:clamp(24px,4vw,56px) max(4vw,16px)}.i{max-width:1240px;margin:auto}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:20px;margin-bottom:6px}
+p{margin:8px 0;max-width:68ch}.s{color:var(--sub);font-size:15px}
+.plan{background:var(--plan)}iframe{display:block;width:100%;height:min(820px,88vh);border:1px solid var(--ink);background:var(--bg)}
+a{color:inherit}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 20px;border:0;background:#ffe600;color:#111;cursor:pointer;margin:8px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+ol{list-style:none;padding:0;margin:28px 0 0;counter-reset:e}
+li.e{counter-increment:e;display:grid;grid-template-columns:56px minmax(0,1fr);border-top:1px solid var(--ink);padding:22px 0}
+li.e::before{content:counter(e);font-size:32px;line-height:1}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;margin-top:24px}
+textarea{width:100%;height:120px;font:13px/1.4 monospace;margin-top:8px}
+</style></head><body>
+<div class="b" style="padding-bottom:20px"><div class="i"><h1>Mon bureau</h1><p>Essayez la démo ci-dessous, puis installez l’application dans votre compte Google pro.</p><p class="s">Dans la démo, tout est fictif : aucun message ne part et rien n’est conservé.</p></div></div>
+<div class="b plan" style="padding-block:24px"><div class="i"><iframe src="demo.html" title="Démo de Mon bureau"></iframe></div></div>
+<div class="b"><div class="i"><h2>Installer avec le bon compte Google</h2><p>À faire une seule fois, sur un ordinateur. Dans votre navigateur, soyez connecté·e uniquement au compte pro (une fenêtre privée évite de confondre les comptes).</p>
+<ol>
+<li class="e"><div><h3>Créer le projet</h3><p>Ouvrez <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> et créez un nouveau projet. Cliquez sur son titre et nommez-le « Mon bureau ».</p></div></li>
+<li class="e"><div><h3>Coller les deux fichiers</h3><p>Dans <b>Code.gs</b>, effacez tout, puis collez le premier fichier.</p><button data-f="code.txt">Copier le fichier Code</button><p>À gauche, à côté de « Fichiers », cliquez sur <b>+</b> puis <b>HTML</b>. Nommez-le exactement <b>index</b>, effacez son contenu et collez le second fichier. Enregistrez avec Ctrl + S (Cmd + S sur Mac).</p><button data-f="page.txt">Copier le fichier index</button></div></li>
+<li class="e"><div><h3>Ajouter le service Drive</h3><p>À gauche, à côté de « Services », cliquez sur <b>+</b>, choisissez <b>Drive API</b>, puis <b>Ajouter</b>. Il sert à mettre à jour vos PowerPoint.</p></div></li>
+<li class="e"><div><h3>Déployer</h3><p>En haut à droite : <b>Déployer</b>, <b>Nouveau déploiement</b>, puis la roue dentée et <b>Application Web</b>. Réglez « Exécuter en tant que » sur <b>Moi</b> et « Qui a accès » sur <b>Moi uniquement</b>, puis cliquez sur <b>Déployer</b>.</p></div></li>
+<li class="e"><div><h3>Autoriser</h3><p>Google demande l’accès à Gmail, Agenda et Drive. S’il affiche « Google n’a pas validé cette application », c’est normal : c’est la vôtre et elle n’est pas publiée. Cliquez sur <b>Paramètres avancés</b>, puis <b>Accéder à Mon bureau</b>.</p></div></li>
+<li class="e"><div><h3>Ouvrir et mettre en favori</h3><p>Copiez l’adresse de l’application Web : c’est votre site. Elle fonctionne aussi sur téléphone, avec le même compte Google.</p></div></li>
+</ol></div></div>
+<div class="b plan"><div class="i"><h2>Premiers réglages</h2><div class="duo">
+<div><h3>Réponses types</h3><p>Quatre modèles sont fournis. Adaptez les textes et les mots-clés, puis attachez vos pièces jointes depuis Drive. Ajoutez votre signature en bas de la page.</p></div>
+<div><h3>Interventions</h3><p>Choisissez votre agenda pro et corrigez les mots-clés des trois routines d’exemple pour qu’ils correspondent aux titres de vos événements.</p></div>
+<div><h3>Diapos</h3><p>Déposez vos .pptx dans Drive, puis regroupez les versions d’une même intervention. Modifiez toujours le fichier qui est dans Drive (Drive pour ordinateur le permet depuis PowerPoint).</p></div>
+</div></div></div>
+<div class="b"><div class="i"><h2>Bon à savoir</h2><div class="duo">
+<div><h3>Rien ne part tout seul</h3><p>Un message n’est envoyé que lorsque vous cliquez sur « Envoyer ». Un PowerPoint n’est modifié qu’après votre accord, avec une copie de sauvegarde.</p></div>
+<div><h3>Mise à jour toutes les heures</h3><p>L’agenda et les diapos sont vérifiés chaque heure, même page fermée, et à chaque ouverture.</p></div>
+<div><h3>Limites des diapos</h3><p>Seuls les textes sont reportés. Les images, les nouvelles diapos et les notes de présentation restent à copier à la main.</p></div>
+<div><h3>Compte géré par un employeur</h3><p>L’administrateur peut bloquer Apps Script ou les autorisations. Dans ce cas, montrez-lui cette page.</p></div>
+</div></div></div>
+<script>{
+const t={};
+document.querySelectorAll('button[data-f]').forEach(b=>{
+ const nom=b.textContent,f=b.dataset.f;b.disabled=true;
+ fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>{t[f]=x;b.disabled=false}).catch(()=>{b.textContent='Fichier indisponible, rechargez la page'});
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(t[f]);b.textContent='Copié';setTimeout(()=>b.textContent=nom,2500)}catch{if(b.nextElementSibling?.tagName!=='TEXTAREA'){const a=document.createElement('textarea');a.readOnly=true;a.value=t[f];b.after(a)}const a=b.nextElementSibling;a.focus();a.select();b.textContent='Texte sélectionné : Ctrl + C pour copier'}}
+})}</script></body></html>

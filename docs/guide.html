@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mise en route de Mon bureau</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f1);--sub:light-dark(#5c5c58,#b0b0a9);--plan:light-dark(#d8d8d4,#30302e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.b{padding:clamp(24px,4vw,56px) max(4vw,16px)}.i{max-width:1240px;margin:auto}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:20px;margin-bottom:6px}
+p{margin:8px 0;max-width:68ch}.s{color:var(--sub);font-size:15px}
+.plan{background:var(--plan)}iframe{display:block;width:100%;height:min(820px,88vh);border:1px solid var(--ink);background:var(--bg)}
+a{color:inherit}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 20px;border:0;background:#ffe600;color:#111;cursor:pointer;margin:8px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+ol{list-style:none;padding:0;margin:28px 0 0;counter-reset:e}
+li.e{counter-increment:e;display:grid;grid-template-columns:56px minmax(0,1fr);border-top:1px solid var(--ink);padding:22px 0}
+li.e::before{content:counter(e);font-size:32px;line-height:1}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;margin-top:24px}
+textarea{width:100%;height:120px;font:13px/1.4 monospace;margin-top:8px}
+ code{background:var(--plan);padding:2px 6px;overflow-wrap:anywhere}</style></head><body>
+<div class="b"><div class="i"><h1>Mise en route</h1><p>À faire une seule fois, sur un ordinateur, en étant connecté·e à votre compte Google pro. Vous créez l’identifiant qui permet au site d’afficher « Se connecter avec Google ».</p>
+<ol>
+<li class="e"><div><h3>Créer un projet Google</h3><p>Ouvrez <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud</a>, nommez le projet « Mon bureau » et cliquez sur <b>Créer</b>. C’est gratuit, aucune carte bancaire n’est nécessaire.</p></div></li>
+<li class="e"><div><h3>Activer les trois services</h3><p>Ouvrez chaque lien, vérifiez que le projet « Mon bureau » est choisi en haut, puis cliquez sur <b>Activer</b> : <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener">Gmail</a>, <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" rel="noopener">Agenda</a>, <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Drive</a>.</p></div></li>
+<li class="e"><div><h3>Présenter l’application</h3><p>Ouvrez <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a> et cliquez sur <b>Commencer</b>. Donnez le nom « Mon bureau » et votre adresse. Pour l’audience, choisissez <b>Interne</b> si c’est proposé (compte d’organisation), sinon <b>Externe</b>.</p><p>Avec « Externe », ouvrez ensuite <b>Audience</b>, puis <b>Ajouter des utilisateurs</b> sous « Utilisateurs tests », et ajoutez votre adresse pro. Laissez l’application en mode test : elle reste réservée à cette adresse.</p></div></li>
+<li class="e"><div><h3>Créer l’identifiant</h3><p>Ouvrez <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clients</a>, puis <b>Créer un client</b>, type <b>Application Web</b>. Sous « Origines JavaScript autorisées », ajoutez exactement :</p><p><code id="o"></code></p><button id="c">Copier cette adresse</button><p>Cliquez sur <b>Créer</b>, puis copiez l’<b>ID client</b>, qui se termine par .apps.googleusercontent.com. Le « code secret » ne sert pas : ne le collez nulle part.</p></div></li>
+<li class="e"><div><h3>Se connecter</h3><p>Ouvrez <a href="./">le site</a>, collez l’ID client, puis cliquez sur « Se connecter avec Google » et cochez toutes les autorisations. Si Google affiche « Google n’a pas validé cette application », c’est normal : c’est la vôtre. Cliquez sur <b>Continuer</b>. Un nouvel identifiant peut mettre quelques minutes à fonctionner.</p></div></li>
+</ol></div></div>
+<div class="b plan"><div class="i"><h2>Bon à savoir</h2><div class="duo">
+<div><h3>Vos données restent chez Google</h3><p>Le code du site est public, mais il ne contient aucune donnée. Votre to do, vos réponses et vos réglages sont dans deux fichiers « Mon bureau » de votre Drive.</p></div>
+<div><h3>La to do se met à jour à l’ouverture</h3><p>Le site rattrape alors les interventions passées, jusqu’à 30 jours en arrière. Rien ne tourne quand la page est fermée.</p></div>
+<div><h3>Reconnexion toutes les heures</h3><p>Google limite chaque connexion à une heure. Un clic suffit pour continuer, sans perdre le texte en cours.</p></div>
+<div><h3>Diapos</h3><p>Rangez vos .pptx dans Drive. Seuls les textes sont reportés, avec une copie de sauvegarde. Les images et les nouvelles diapos restent à copier à la main.</p></div>
+<div><h3>Compte géré par un employeur</h3><p>L’administrateur peut bloquer la connexion. Dans ce cas, montrez-lui cette page.</p></div>
+</div></div></div>
+<script>{const o=document.getElementById('o'),c=document.getElementById('c');o.textContent=location.origin;c.onclick=async()=>{try{await navigator.clipboard.writeText(location.origin);c.textContent='Copié'}catch{getSelection().selectAllChildren(o);c.textContent='Sélectionné : Ctrl + C'}}}</script></body></html>

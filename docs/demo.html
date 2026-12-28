@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon bureau</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f1);--sub:light-dark(#5c5c58,#b0b0a9);--plan:light-dark(#d8d8d4,#30302e);--ligne:light-dark(#c4c4bf,#4a4a47);--jaune:#ffe600;--rouge:light-dark(#b3200e,#ff9384)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:500}
+button:hover{background:var(--plan)}
+button:disabled{opacity:.45;cursor:default}
+button.p{background:var(--jaune);color:#111;border-color:var(--jaune);font-weight:600}
+button.p:hover:enabled{filter:brightness(.94)}
+button.n{border-color:transparent;padding-inline:10px;color:var(--sub)}
+button.n:hover{color:var(--ink)}
+:focus-visible{outline:3px solid light-dark(#111,#ffe600);outline-offset:2px}
+input:not([type=checkbox]),textarea,select{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--ligne);background:var(--bg);border-radius:0}
+textarea{resize:vertical;line-height:1.55}
+input[type=checkbox]{width:22px;height:22px;accent-color:light-dark(#111,#ffe600);margin:0;flex:none}
+h1,h2,h3,p{margin:0;font-weight:500;overflow-wrap:anywhere}
+h1{font-size:20px;white-space:nowrap}h2{font-size:28px;line-height:1.15}h3{font-size:17px}
+header{display:flex;align-items:center;gap:8px 28px;padding:10px 24px;border-bottom:1px solid var(--ink);flex:none;flex-wrap:wrap}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav button{flex:none;border:0;padding:8px 12px;white-space:nowrap}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.nb{font-weight:600;margin-left:5px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
+.vue{overflow-y:auto;min-height:0}
+.large{padding:28px 24px 48px;max-width:980px}
+#v-messages{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);overflow:hidden}
+#liste{overflow-y:auto;border-right:1px solid var(--ligne)}
+#lecture{overflow-y:auto;padding:24px}
+#v-todo{background:var(--plan);padding:24px 20px 40px}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.msg{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ligne);padding:13px 18px;font-weight:400}
+.msg[aria-current=true]{background:var(--plan)}
+.msg b{font-weight:500;display:flex;justify-content:space-between;gap:10px}
+.msg.nl b{font-weight:600}
+.msg b span:first-child,.msg .ob{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg .ob{display:block}
+small,.sub{font-size:14px;color:var(--sub);font-weight:400}
+.modele{display:inline-block;margin-top:5px;font-size:13px;font-weight:500;background:var(--jaune);color:#111;padding:1px 7px}
+.recu{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;margin:16px 0 24px;max-height:34vh;overflow-y:auto}
+.rang{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.puce{min-height:38px;padding:5px 12px;font-size:15px;border-color:var(--ligne)}
+.puce[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pj{display:inline-flex;align-items:center;background:var(--plan);padding-left:12px;font-size:15px;max-width:100%;overflow-wrap:anywhere}
+.pj button{border:0;min-width:44px;padding:4px}
+.bloc{margin-top:14px}
+.todo{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:start;border-top:1px solid var(--ligne);padding:6px 0}
+.todo label{display:grid;place-items:center;width:44px;height:44px;margin-left:-11px;cursor:pointer}
+.todo .t{border:0;text-align:left;padding:9px 0;font-weight:400;background:none;line-height:1.35}
+.todo .t small{display:block}
+.fait .t{text-decoration:line-through;color:var(--sub)}
+.retard{color:var(--rouge);font-weight:600}
+.grp{font-size:15px;font-weight:600;margin:20px 0 6px}
+.ajout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#v-todo .p{align-self:stretch}
+.jour{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;border-top:1px solid var(--ligne);padding:14px 0}
+.ev{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;padding-bottom:10px}
+.ev>div{flex:1 1 220px}
+.carte{border-top:1px solid var(--ink);padding:18px 0 24px}
+.modif{background:var(--plan);padding:16px;margin-top:12px}
+.cible{display:grid;grid-template-columns:34px minmax(0,1fr);margin-top:14px;align-items:start}
+.cible textarea{margin-top:6px}
+del{color:var(--sub)}ins{text-decoration:none;background:var(--jaune);color:#111;padding:0 3px}
+.vide{padding:28px 18px;color:var(--sub);max-width:46ch}
+.erreur{color:var(--rouge);padding:12px 18px}
+dialog{border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:24px;width:min(660px,calc(100vw - 24px));max-height:88vh;overflow-y:auto}
+dialog::backdrop{background:#0009}
+.champ{display:block;margin-top:14px;font-weight:500}
+.champ>input,.champ>textarea{font-weight:400;margin-top:4px}
+.tache{display:grid;grid-template-columns:minmax(0,1fr) 78px 44px;gap:6px;margin-top:6px}
+.tache button{padding:0}
+.res button{display:block;width:100%;text-align:left;border-color:var(--ligne);margin-top:-1px;font-weight:400;overflow-wrap:anywhere}
+label.rang.champ{display:flex}
+.envoi{position:sticky;bottom:-24px;background:var(--bg);border-top:1px solid var(--ligne);padding:12px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 8px 6px 18px;display:flex;gap:10px;align-items:center;min-height:52px;width:max-content;max-width:calc(100vw - 24px);z-index:9}
+#toast button{border:0;color:inherit;text-decoration:underline}
+#toast button:hover{background:none}
+#retour{display:none;margin-bottom:12px}
+@media(min-width:1120px){#t-todo{display:none}#v-todo{display:block!important;grid-column:2;grid-row:1}}
+@media(max-width:1119px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+header{padding:8px 16px}nav{flex-basis:100%;order:3}nav button{padding:8px 10px}
+#v-messages{grid-template-columns:minmax(0,1fr)}#liste{border:0}
+#v-messages:not(.ouvert) #lecture,#v-messages.ouvert #liste{display:none}
+#lecture{padding:16px}.envoi{bottom:-16px}#retour{display:inline-block}
+.large{padding:20px 16px 40px}.jour{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mon bureau</h1>
+  <nav aria-label="Sections">
+    <button id="t-messages" data-a="onglet" data-v="messages">Messages<span class="nb" id="n-messages"></span></button>
+    <button id="t-todo" data-a="onglet" data-v="todo">À faire<span class="nb" id="n-todo"></span></button>
+    <button id="t-agenda" data-a="onglet" data-v="agenda">Interventions</button>
+    <button id="t-diapos" data-a="onglet" data-v="diapos">Diapos<span class="nb" id="n-diapos"></span></button>
+    <button id="t-modeles" data-a="onglet" data-v="modeles">Réponses types</button>
+  </nav>
+  <button class="n" data-a="actualiser" id="b-actualiser">Actualiser</button>
+</header>
+<main>
+  <section class="vue" id="v-messages" aria-label="Messages"><div id="liste"><p class="vide">Chargement des messages…</p></div><div id="lecture"></div></section>
+  <section class="vue" id="v-agenda" aria-label="Interventions" hidden><div class="large" id="agenda"><p class="sub">Chargement de l’agenda…</p></div></section>
+  <section class="vue" id="v-diapos" aria-label="Diapos" hidden><div class="large" id="diapos"></div></section>
+  <section class="vue" id="v-modeles" aria-label="Réponses types" hidden><div class="large" id="modeles"></div></section>
+  <section class="vue" id="v-todo" aria-label="À faire" hidden>
+    <h2 style="margin-bottom:16px">À faire</h2>
+    <form id="f-todo" class="ajout">
+      <input id="todo-texte" placeholder="Ajouter une tâche" aria-label="Nouvelle tâche" autocomplete="off" required>
+      <button class="p">Ajouter</button>
+      <input id="todo-date" type="date" aria-label="Date de la tâche">
+    </form>
+    <div id="todos"></div>
+  </section>
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="fflate.js"></script><script src="code.js"></script><script src="demo.js"></script><script>DEMO.semer();DEMO.brancher();</script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api = (nom, ...args) => new Promise((ok, ko) =>
+  google.script.run.withSuccessHandler(r => ok(JSON.parse(r))).withFailureHandler(e => ko(new Error(String(e.message || e).replace(/^(\w*Error|Exception): /, "")))).api(nom, JSON.stringify(args)));
+
+const S = {todos: [], modeles: [], routines: [], familles: [], propositions: [], messages: [], evenements: [], signature: ''};
+const brouillons = {};
+let ouvert = null, onglet = 'messages', dlg = null, minuteur = 0, dernier = 0;
+let etatMsg = 'charge', etatAgenda = 'charge', etatDiapos = '', voirFaits = false, envoi = false;
+
+/* Dates locales */
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const jour = s => { const [a, m, j] = s.split('-').map(Number); return new Date(a, m - 1, j); };
+const dans = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const fJour = d => d.toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'});
+const fHeure = t => new Date(t).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+const quand = t => iso(new Date(t)) === dans(0) ? fHeure(t) : new Date(t).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'});
+
+function toast(texte, action, fn) {
+  clearTimeout(minuteur);
+  const t = $('toast');
+  t.textContent = texte;
+  if (action) { const b = document.createElement('button'); b.textContent = action; b.onclick = () => { t.hidden = true; fn(); }; t.append(b); }
+  t.hidden = false;
+  minuteur = setTimeout(() => t.hidden = true, action ? 8000 : 5000);
+}
+const rate = e => toast('Échec : ' + e.message);
+
+/* ---- Navigation ---- */
+function montrer(v) {
+  if (v === 'todo' && matchMedia('(min-width:1120px)').matches) v = 'messages';
+  onglet = v;
+  for (const n of ['messages', 'todo', 'agenda', 'diapos', 'modeles']) {
+    $('v-' + n).hidden = n !== v;
+    n === v ? $('t-' + n).setAttribute('aria-current', 'page') : $('t-' + n).removeAttribute('aria-current');
+  }
+}
+matchMedia('(min-width:1120px)').addEventListener('change', () => montrer(onglet));
+
+function compteurs() {
+  const n = (id, x) => $(id).textContent = x || '';
+  n('n-messages', S.messages.length);
+  n('n-todo', S.todos.filter(t => !t.fait && t.echeance && t.echeance <= dans(0)).length);
+  n('n-diapos', S.propositions.length);
+}
+
+/* ---- Messages ---- */
+const modele = id => S.modeles.find(m => m.id === id);
+function remplir(m, mod) {
+  let t = mod.corps.replace(/ ?\{prenom\}/g, m.prenom ? ' ' + m.prenom : '').replace(/\{objet\}/g, m.objet);
+  return S.signature ? t.trimEnd() + '\n' + S.signature : t;
+}
+function brouillon(m) {
+  if (!brouillons[m.id]) {
+    const mod = modele(m.modele);
+    brouillons[m.id] = {modele: mod ? mod.id : '', texte: mod ? remplir(m, mod) : (S.signature ? '\n\n' + S.signature : ''), pieces: mod ? [...mod.pieces] : []};
+  }
+  return brouillons[m.id];
+}
+function dessinerListe() {
+  compteurs();
+  if (etatMsg !== 'ok') { $('liste').innerHTML = etatMsg === 'charge' ? '<p class="vide">Chargement des messages…</p>' : `<p class="erreur">Messages indisponibles : ${E(etatMsg)}</p>`; return; }
+  $('liste').innerHTML = S.messages.map(m => {
+    const mod = modele(brouillons[m.id] ? brouillons[m.id].modele : m.modele);
+    return `<button class="msg ${m.nonLu ? 'nl' : ''}" data-a="ouvrir" data-id="${E(m.id)}" aria-current="${ouvert === m.id}"><b><span>${E(m.nom)}</span><small>${quand(m.date)}</small></b><span class="ob">${E(m.objet)}</span>${mod ? `<span class="modele">${E(mod.nom)}</span>` : '<small>Réponse libre</small>'}</button>`;
+  }).join('') || '<p class="vide">Tout est traité. Les messages des 21 derniers jours qui attendent votre réponse apparaîtront ici.</p>';
+}
+function dessinerLecture() {
+  const m = S.messages.find(x => x.id === ouvert);
+  $('v-messages').classList.toggle('ouvert', !!m);
+  if (!m) { $('lecture').innerHTML = S.messages.length ? '<p class="vide">Choisissez un message : sa réponse est déjà prête.</p>' : ''; return; }
+  const b = brouillon(m);
+  $('lecture').innerHTML = `<button id="retour" data-a="fermer">Retour aux messages</button>
+    <div class="tete" style="margin:0"><h2>${E(m.objet)}</h2></div><p class="sub">${E(m.nom)}, ${fJour(new Date(m.date))} à ${fHeure(m.date)}</p>
+    <div class="recu" tabindex="0">${E(m.corps)}</div>
+    <h3>Votre réponse</h3><p class="sub">À ${E(m.a)}</p>
+    <div class="rang bloc">${S.modeles.map(x => `<button class="puce" data-a="modele" data-id="${E(x.id)}" aria-pressed="${b.modele === x.id}">${E(x.nom)}</button>`).join('')}</div>
+    <textarea id="reponse" class="bloc" rows="11" aria-label="Texte de la réponse">${E(b.texte)}</textarea>
+    <div class="rang bloc">${b.pieces.map((p, i) => `<span class="pj">${E(p.nom)}<button data-a="retirer" data-i="${i}" aria-label="Retirer ${E(p.nom)}">×</button></span>`).join('')}<button class="puce" data-a="joindre">Joindre un fichier</button></div>
+    <p class="erreur" id="trou" style="padding-inline:0" hidden></p>
+    <div class="rang bloc envoi"><button class="p" data-a="envoyer" id="b-envoyer">Envoyer</button><button data-a="mail-todo">Ajouter à ma to do</button><button class="n" data-a="masquer">Pas de réponse nécessaire</button></div>`;
+  controler();
+}
+function controler() {
+  const b = brouillons[ouvert]; if (!b || !$('b-envoyer')) return;
+  const trou = b.texte.match(/\{[^}\n]{1,40}\}/);
+  $('trou').hidden = !trou;
+  $('trou').textContent = trou ? 'Complétez ' + trou[0] + ' avant d’envoyer.' : '';
+  $('b-envoyer').disabled = !!trou || envoi || !b.texte.trim();
+}
+function retirerMessage(id) {
+  const i = S.messages.findIndex(m => m.id === id);
+  if (i >= 0) S.messages.splice(i, 1);
+  if (ouvert === id) ouvert = matchMedia('(min-width:761px)').matches ? (S.messages[i] || S.messages[i - 1] || {}).id || null : null;
+  dessinerListe(); dessinerLecture();
+}
+async function chargerMessages() {
+  try {
+    S.messages = (await api('messages')).messages; etatMsg = 'ok';
+    if (!S.messages.some(m => m.id === ouvert)) ouvert = matchMedia('(min-width:761px)').matches && S.messages[0] ? S.messages[0].id : null;
+  } catch (e) { etatMsg = e.message; }
+  dessinerListe();
+  if (document.activeElement !== $('reponse')) dessinerLecture();
+}
+
+/* ---- To do ---- */
+function dessinerTodos() {
+  compteurs();
+  const auj = dans(0), sem = dans(7), ouvertes = S.todos.filter(t => !t.fait).sort((a, b) => (a.echeance || '9') < (b.echeance || '9') ? -1 : 1);
+  const groupes = [['En retard', t => t.echeance && t.echeance < auj], ['Aujourd’hui', t => t.echeance === auj], ['Dans les 7 jours', t => t.echeance > auj && t.echeance <= sem], ['Plus tard', t => t.echeance > sem], ['Sans date', t => !t.echeance]];
+  const ligne = t => `<div class="todo ${t.fait ? 'fait' : ''}"><label><input type="checkbox" data-a="cocher" data-id="${E(t.id)}" ${t.fait ? 'checked' : ''} aria-label="${E(t.texte)}"></label><button class="t" data-a="editer-todo" data-id="${E(t.id)}">${E(t.texte)}<small>${[t.echeance ? `<span class="${!t.fait && t.echeance < auj ? 'retard' : ''}">${fJour(jour(t.echeance))}</span>` : '', t.contexte ? E((t.phase === 'avant' ? 'Avant : ' : t.phase === 'apres' ? 'Après : ' : '') + t.contexte) : ''].filter(Boolean).join(' · ')}</small></button><button class="n" data-a="suppr-todo" data-id="${E(t.id)}" aria-label="Supprimer ${E(t.texte)}">×</button></div>`;
+  const faits = S.todos.filter(t => t.fait).sort((a, b) => b.faitLe - a.faitLe);
+  $('todos').innerHTML = (groupes.map(([n, f]) => { const l = ouvertes.filter(f); return l.length ? `<h3 class="grp">${n}</h3>${l.map(ligne).join('')}` : ''; }).join('') || '<p class="sub" style="margin-top:20px">Rien à faire pour l’instant.</p>')
+    + (faits.length ? `<button class="n" data-a="voir-faits" style="margin-top:18px;padding:0">${voirFaits ? 'Masquer' : 'Voir'} les tâches terminées (${faits.length})</button>${voirFaits ? faits.slice(0, 40).map(ligne).join('') : ''}` : '');
+}
+async function sauverTodo(t) {
+  const i = S.todos.findIndex(x => x.id === t.id), avant = S.todos[i];
+  i < 0 ? S.todos.push(t) : S.todos[i] = t;
+  dessinerTodos();
+  try { await api('enregistrer', 'todos', t); }
+  catch (e) { const k = S.todos.indexOf(t); if (k >= 0) avant ? S.todos[k] = avant : S.todos.splice(k, 1); dessinerTodos(); rate(e); }
+}
+const nouveau = (texte, echeance, contexte) => sauverTodo({id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), texte, echeance: echeance || '', contexte: contexte || '', fait: false});
+
+/* ---- Interventions ---- */
+function dessinerAgenda() {
+  const tetes = `<div class="tete"><h2>Mes interventions</h2><button data-a="calendriers">Choisir les agendas</button></div>`;
+  let l = '';
+  if (etatAgenda === 'charge') l = '<p class="sub">Lecture de l’agenda…</p>';
+  else if (etatAgenda !== 'ok') l = `<p class="erreur" style="padding-inline:0">Agenda indisponible : ${E(etatAgenda)}</p>`;
+  else {
+    const jours = {};
+    S.evenements.forEach(e => (jours[iso(new Date(e.debut))] ??= []).push(e));
+    l = Object.entries(jours).map(([j, es]) => `<div class="jour"><h3>${fJour(jour(j))}</h3><div>${es.map(e => {
+      const ts = S.todos.filter(t => t.base === e.id), f = ts.filter(t => t.fait).length;
+      return `<div class="ev"><div><h3>${E(e.titre)}</h3><p class="sub">${e.journee ? 'Toute la journée' : fHeure(e.debut) + ' à ' + fHeure(e.fin)}${e.lieu ? ' · ' + E(e.lieu) : ''}</p>${e.routine ? `<span class="modele">${E(e.routine)}</span> <small>${ts.length ? f + ' sur ' + ts.length + ' tâches faites' : 'tâches ajoutées après l’intervention'}</small>` : ''}</div>${e.routine ? '' : `<button class="puce" data-a="routine-de" data-t="${E(e.titre)}">Créer une routine</button>`}</div>`;
+    }).join('')}</div></div>`).join('') || '<p class="sub">Aucun événement dans les 45 prochains jours.</p>';
+  }
+  $('agenda').innerHTML = tetes + l + `<div class="tete" style="margin-top:44px"><div><h2>Mes routines</h2><p class="sub">Quand le titre d’un événement contient un des mots-clés, ses tâches rejoignent la to do.</p></div><button class="p" data-a="routine">Nouvelle routine</button></div>`
+    + S.routines.map(r => { const li = (t, s) => `<li>${E(t.texte)} <small>${t.jours ? t.jours + ' j ' + s : 'le jour même'}</small></li>`; return `<div class="carte"><div class="tete" style="margin:0"><h3>${E(r.nom)}${r.actif === false ? ' (en pause)' : ''}</h3><button class="puce" data-a="routine" data-id="${E(r.id)}">Modifier</button></div><p class="sub">Mots-clés : ${E(r.mots)}</p><ul style="margin:8px 0 0;padding-left:20px">${r.avant.map(t => li(t, 'avant')).join('')}${r.apres.map(t => li(t, 'après')).join('')}</ul></div>`; }).join('');
+}
+async function chargerAgenda() {
+  try { const r = await api('agenda'); S.evenements = r.evenements; S.todos = r.todos; etatAgenda = 'ok'; dessinerTodos(); }
+  catch (e) { etatAgenda = e.message; }
+  dessinerAgenda();
+}
+
+/* ---- Diapos ---- */
+function ecart(a, b) {
+  let p = 0, s = 0; const m = Math.min(a.length, b.length);
+  while (p < m && a[p] === b[p]) p++;
+  while (s < m - p && a[a.length - 1 - s] === b[b.length - 1 - s]) s++;
+  while (p > 0 && /\S/.test(a[p - 1])) p--;
+  while (s > 0 && /\S/.test(a[a.length - s])) s--;
+  const x = a.slice(p, a.length - s), y = b.slice(p, b.length - s);
+  return E(a.slice(0, p)) + (x ? `<del>${E(x)}</del> ` : '') + (y ? `<ins>${E(y)}</ins>` : '') + E(a.slice(a.length - s));
+}
+const famille = id => S.familles.find(f => f.id === id) || {nom: '', membres: []};
+const version = (f, id) => (f.membres.find(m => m.id === id) || {nom: 'Version retirée'}).nom;
+function dessinerDiapos() {
+  compteurs();
+  $('diapos').innerHTML = `<div class="tete"><h2>Mes diapos</h2><div class="rang"><button data-a="verifier" id="b-verifier" ${etatDiapos === 'verif' ? 'disabled' : ''}>${etatDiapos === 'verif' ? 'Vérification…' : 'Vérifier maintenant'}</button><button class="p" data-a="famille">Nouvelle intervention</button></div></div>`
+  + S.propositions.map(p => {
+    const f = famille(p.famille), autres = f.membres.filter(m => m.id !== p.source).map(m => m.nom).join(', ');
+    const notes = (l, titre, verbe) => l.length ? `<div class="modif"><h3>${titre}</h3>${l.map(x => `<div class="ev" style="padding:8px 0 0"><div>${E(x[1])} <small>diapo ${x[0]}</small></div><button class="puce" data-a="note-todo" data-t="${E(verbe + ' « ' + x[1].slice(0, 120) + ' » (diapo ' + x[0] + ' de ' + version(f, p.source) + ') dans : ' + autres)}" data-c="${E(f.nom)}">Ajouter à ma to do</button></div>`).join('')}</div>` : '';
+    return `<article class="carte" data-prop="${E(p.id)}"><h3>Vous avez modifié « ${E(version(f, p.source))} » (${E(f.nom)})</h3><p class="sub">${p.modifs.length ? 'Cochez les versions à mettre à jour. Vous pouvez adapter chaque texte au public.' : 'Ces changements sont à reporter à la main.'}</p>
+    ${p.modifs.map(m => `<div class="modif"><p>${ecart(m.ancien, m.nouveau)}</p>${m.cibles.map(c => `<div class="cible"><input type="checkbox" id="c-${E(c.id)}" data-cible="${E(c.id)}" ${c.coche ? 'checked' : ''}><div><label for="c-${E(c.id)}">${E(version(f, c.fichier))}, diapo ${c.s}${c.exact ? '' : ' <small>(texte proche, à relire)</small>'}</label>${c.exact ? '' : `<p class="sub">Actuellement : ${E(c.avant)}</p>`}<textarea rows="3" id="x-${E(c.id)}" aria-label="Nouveau texte pour ${E(version(f, c.fichier))}">${E(c.apres)}</textarea></div></div>`).join('')}</div>`).join('')}
+    ${notes(p.ajouts, 'Textes ajoutés', 'Ajouter')}${notes(p.retraits, 'Textes supprimés', 'Vérifier s’il faut retirer')}
+    <div class="rang bloc">${p.modifs.length ? `<button class="p" data-a="appliquer" data-id="${E(p.id)}">Mettre à jour les versions cochées</button>` : ''}<button data-a="ignorer" data-id="${E(p.id)}">${p.modifs.length ? 'Ignorer' : 'C’est fait'}</button></div></article>`;
+  }).join('')
+  + (S.familles.length ? `<h3 style="margin-top:36px">Versions suivies</h3>` + S.familles.map(f => `<div class="carte"><div class="tete" style="margin:0"><h3>${E(f.nom)}</h3><button class="puce" data-a="famille" data-id="${E(f.id)}">Modifier</button></div><div class="rang bloc">${f.membres.map(m => `<span class="pj" style="padding:7px 12px">${E(m.nom)}</span>`).join('')}</div></div>`).join('')
+    : '<p class="vide" style="padding-inline:0">Regroupez ici les PowerPoint d’une même intervention (journée, 2 h, adultes, lycée). Dès que vous en modifiez un, les autres vous seront proposés à la mise à jour.</p>');
+}
+async function verifier(bavard) {
+  etatDiapos = 'verif'; if (bavard) dessinerDiapos();
+  try {
+    const r = await api('verifierDiapos'), memes = JSON.stringify(r.propositions) === JSON.stringify(S.propositions);
+    S.propositions = r.propositions;
+    if (r.erreurs.length) toast(r.erreurs[0]); else if (bavard && !r.propositions.length) toast('Aucun changement dans vos diapos.');
+    etatDiapos = '';
+    if (bavard || !memes) dessinerDiapos(); else if ($('b-verifier')) { $('b-verifier').disabled = false; $('b-verifier').textContent = 'Vérifier maintenant'; }
+  } catch (e) { etatDiapos = ''; dessinerDiapos(); if (bavard) rate(e); }
+}
+
+/* ---- Réponses types ---- */
+function dessinerModeles() {
+  $('modeles').innerHTML = `<div class="tete"><div><h2>Réponses types</h2><p class="sub">Les mots-clés du message reçu choisissent la réponse proposée.</p></div><button class="p" data-a="edit-modele">Nouvelle réponse</button></div>`
+  + S.modeles.map(m => `<div class="carte"><div class="tete" style="margin:0"><h3>${E(m.nom)}</h3><button class="puce" data-a="edit-modele" data-id="${E(m.id)}">Modifier</button></div><p class="sub">Mots-clés : ${E(m.mots || 'aucun')}</p><p style="white-space:pre-wrap;margin-top:8px;max-width:70ch">${E(m.corps)}</p><div class="rang bloc">${m.pieces.map(p => `<span class="pj" style="padding:7px 12px">${E(p.nom)}</span>`).join('') || '<small>Aucune pièce jointe</small>'}</div></div>`).join('')
+  + `<div class="carte"><label class="champ" for="signature">Signature ajoutée à chaque réponse</label><textarea id="signature" rows="4">${E(S.signature)}</textarea><button class="bloc" data-a="signature">Enregistrer la signature</button></div>`;
+}
+
+/* ---- Fenêtres ---- */
+function fenetre(titre, corps, valider, supprimer) {
+  $('dlg').innerHTML = `<form id="f-dlg"><h2>${titre}</h2>${corps}<div class="rang" style="margin-top:22px">${valider ? '<button class="p" id="ok">Enregistrer</button>' : ''}<button type="button" data-a="fermer-dlg">${valider ? 'Annuler' : 'Fermer'}</button>${supprimer ? '<button type="button" class="n" data-a="suppr-dlg">Supprimer</button>' : ''}</div><p class="erreur" id="err-dlg" style="padding-inline:0" hidden></p></form>`;
+  dlg = {valider, supprimer};
+  if (!$('dlg').open) $('dlg').showModal();
+}
+async function agir(fn) {
+  const bs = [...$('dlg').querySelectorAll('button')]; bs.forEach(b => b.disabled = true);
+  try { await fn(); $('dlg').close(); }
+  catch (e) { bs.forEach(b => b.disabled = false); if ($('err-dlg')) { $('err-dlg').hidden = false; $('err-dlg').textContent = e.message; } }
+}
+const champ = (id, nom, val, plus = '') => `<label class="champ">${nom}<input id="${id}" value="${E(val)}" ${plus}></label>`;
+async function sauverListe(type, o) {
+  const r = await api('enregistrer', type, o), i = S[type].findIndex(x => x.id === r.id);
+  i < 0 ? S[type].push(r) : S[type][i] = r;
+}
+async function oter(type, id) { await api('supprimer', type, id); S[type] = S[type].filter(x => x.id !== id); }
+
+/* Recherche dans Drive, posée dans une fenêtre */
+const recherche = diapos => `<label class="champ">Chercher dans mon Drive<input id="cherche" data-d="${diapos ? 1 : ''}" placeholder="${diapos ? 'Nom du PowerPoint' : 'Nom du fichier'}" autocomplete="off"></label><div class="res" id="res"></div>`;
+let attente = 0, choisir = null;
+function chercher() {
+  clearTimeout(attente);
+  attente = setTimeout(async () => {
+    const c = $('cherche'); if (!c) return; const q = c.value.trim();
+    if (q.length < 2) { $('res').innerHTML = ''; return; }
+    $('res').innerHTML = '<p class="sub">Recherche…</p>';
+    try {
+      const l = (await api('chercherFichiers', q, !!c.dataset.d)).fichiers;
+      if ($('cherche') !== c || c.value.trim() !== q) return;
+      $('res').innerHTML = l.map(f => `<button type="button" data-a="choisir" data-id="${E(f.id)}" data-n="${E(f.nom)}">${E(f.nom)}</button>`).join('') || '<p class="sub">Aucun fichier trouvé.</p>';
+    } catch (e) { if ($('res')) $('res').innerHTML = `<p class="erreur">${E(e.message)}</p>`; }
+  }, 350);
+}
+const pjs = l => l.map((p, i) => `<span class="pj">${E(p.nom)}<button type="button" data-a="oter-pj" data-i="${i}" aria-label="Retirer ${E(p.nom)}">×</button></span>`).join('');
+
+function editerModele(m) {
+  const o = m ? {...m, pieces: [...m.pieces]} : {nom: '', mots: '', corps: 'Bonjour {prenom},\n\n\n\nBien à vous,', pieces: []};
+  fenetre(m ? 'Modifier la réponse' : 'Nouvelle réponse', champ('d-nom', 'Nom', o.nom, 'required') + champ('d-mots', 'Mots-clés, séparés par des virgules', o.mots)
+    + `<label class="champ">Texte<textarea id="d-corps" rows="9" required>${E(o.corps)}</textarea></label><p class="sub">{prenom} et {objet} se remplissent seuls. Tout autre champ, comme {date}, devra être complété avant l’envoi.</p><div class="rang bloc" id="d-pj">${pjs(o.pieces)}</div>` + recherche(false),
+    async () => { o.nom = $('d-nom').value.trim(); o.mots = $('d-mots').value; o.corps = $('d-corps').value; await sauverListe('modeles', o); dessinerModeles(); await chargerMessages(); },
+    m && (async () => { await oter('modeles', m.id); dessinerModeles(); await chargerMessages(); }));
+  choisir = f => { if (!o.pieces.some(p => p.id === f.id)) o.pieces.push(f); $('d-pj').innerHTML = pjs(o.pieces); $('cherche').value = ''; $('res').innerHTML = ''; };
+  dlg.oter = i => { o.pieces.splice(i, 1); $('d-pj').innerHTML = pjs(o.pieces); };
+}
+const ligneTache = (t = {texte: '', jours: 1}) => `<div class="tache" data-id="${E(t.id || '')}"><input value="${E(t.texte)}" aria-label="Tâche" placeholder="Tâche"><input type="number" min="0" max="60" value="${E(t.jours)}" aria-label="Nombre de jours"><button type="button" data-a="oter-tache" aria-label="Retirer la tâche">×</button></div>`;
+function editerRoutine(r, titre) {
+  const o = r || {nom: titre || '', mots: titre || '', actif: true, avant: [], apres: [{texte: '', jours: 1}]};
+  const bloc = (p, t) => `<div class="champ">${t}</div><div id="d-${p}">${o[p].map(ligneTache).join('')}</div><button type="button" class="n" data-a="plus-tache" data-p="${p}" style="padding:0">Ajouter une tâche</button>`;
+  fenetre(r ? 'Modifier la routine' : 'Nouvelle routine', champ('d-nom', 'Nom', o.nom, 'required') + champ('d-mots', 'Mots-clés du titre dans l’agenda, séparés par des virgules', o.mots, 'required')
+    + bloc('avant', 'Avant l’intervention (nombre de jours avant)') + bloc('apres', 'Après l’intervention (nombre de jours après)')
+    + `<label class="rang champ"><input type="checkbox" id="d-actif" ${o.actif === false ? '' : 'checked'}>Routine active</label>`,
+    async () => {
+      const lire = p => [...$('d-' + p).children].map(l => ({id: l.dataset.id, texte: l.children[0].value.trim(), jours: Math.max(0, parseInt(l.children[1].value, 10) || 0)}));
+      await sauverListe('routines', {...o, nom: $('d-nom').value.trim(), mots: $('d-mots').value, actif: $('d-actif').checked, avant: lire('avant'), apres: lire('apres')});
+      await chargerAgenda();
+    }, r && (async () => { await oter('routines', r.id); await chargerAgenda(); }));
+}
+function editerFamille(f) {
+  const o = f ? {...f, membres: f.membres.map(m => ({...m}))} : {nom: '', membres: []};
+  const lignes = () => o.membres.map((m, i) => `<div class="tache" style="grid-template-columns:minmax(0,1fr) 44px"><input value="${E(m.nom)}" data-membre="${i}" aria-label="Nom de la version"><button type="button" data-a="oter-pj" data-i="${i}" aria-label="Retirer ${E(m.nom)}">×</button></div>`).join('');
+  fenetre(f ? 'Modifier l’intervention' : 'Nouvelle intervention', champ('d-nom', 'Nom de l’intervention', o.nom, 'required')
+    + `<div class="champ">Versions</div><div id="d-mb">${lignes()}</div>` + recherche(true) + '<p class="sub bloc">Les fichiers doivent être des PowerPoint (.pptx) enregistrés dans votre Drive.</p>',
+    async () => {
+      if (o.membres.length < 2) throw new Error('Choisissez au moins deux versions.');
+      o.nom = $('d-nom').value.trim();
+      Object.assign(S, await api('enregistrerFamille', o)); dessinerDiapos();
+    }, f && (async () => { Object.assign(S, await api('supprimerFamille', f.id)); dessinerDiapos(); }));
+  choisir = x => { if (!o.membres.some(m => m.id === x.id)) o.membres.push({id: x.id, nom: x.nom.replace(/\.pptx$/i, '')}); $('d-mb').innerHTML = lignes(); $('cherche').value = ''; $('res').innerHTML = ''; };
+  dlg.oter = i => { o.membres.splice(i, 1); $('d-mb').innerHTML = lignes(); };
+  dlg.membre = (i, v) => o.membres[i].nom = v;
+}
+
+/* ---- Actions ---- */
+const actions = {
+  onglet: d => montrer(d.v),
+  actualiser: () => actualiser(true),
+  ouvrir: d => { ouvert = d.id; dessinerListe(); dessinerLecture(); $('lecture').scrollTop = 0; },
+  fermer: () => { ouvert = null; dessinerListe(); dessinerLecture(); },
+  modele: d => { const m = S.messages.find(x => x.id === ouvert), mod = modele(d.id), av = {...brouillons[ouvert]}; brouillons[ouvert] = {modele: d.id, texte: remplir(m, mod), pieces: [...mod.pieces]}; dessinerListe(); dessinerLecture(); toast('Réponse remplacée.', 'Annuler', () => { brouillons[m.id] = av; dessinerListe(); dessinerLecture(); }); },
+  retirer: d => { brouillons[ouvert].pieces.splice(+d.i, 1); dessinerLecture(); },
+  joindre: () => { const id = ouvert; fenetre('Joindre un fichier', recherche(false)); choisir = f => { brouillons[id].pieces.push(f); $('dlg').close(); dessinerLecture(); }; },
+  envoyer: async () => {
+    if (envoi) return;
+    const id = ouvert, m = S.messages.find(x => x.id === id), b = brouillons[id];
+    envoi = true; controler(); $('b-envoyer').textContent = 'Envoi…';
+    try { await api('envoyer', id, b.texte, b.pieces); envoi = false; delete brouillons[id]; retirerMessage(id); toast('Réponse envoyée à ' + m.nom + '.'); }
+    catch (e) { envoi = false; if (ouvert === id) { $('b-envoyer').textContent = 'Envoyer'; } controler(); rate(e); }
+  },
+  masquer: async () => { const m = S.messages.find(x => x.id === ouvert); retirerMessage(m.id); toast('Message retiré de la liste.', 'Annuler', async () => { try { await api('masquer', m.id, false); await chargerMessages(); } catch (e) { rate(e); } }); try { await api('masquer', m.id, true); } catch (e) { rate(e); chargerMessages(); } },
+  'mail-todo': () => { const m = S.messages.find(x => x.id === ouvert); nouveau('Répondre à ' + m.nom, dans(1), m.objet); toast('Ajouté à votre to do pour demain.'); },
+  'editer-todo': d => { const t = S.todos.find(x => x.id === d.id); fenetre('Modifier la tâche', champ('d-nom', 'Tâche', t.texte, 'required') + champ('d-date', 'Date', t.echeance, 'type="date"'), async () => { await sauverTodo({...t, texte: $('d-nom').value.trim(), echeance: $('d-date').value}); }); },
+  'suppr-todo': async d => { const t = S.todos.find(x => x.id === d.id); S.todos = S.todos.filter(x => x !== t); dessinerTodos(); toast('Tâche supprimée.', 'Annuler', () => sauverTodo(t)); try { await api('supprimer', 'todos', t.id); } catch (e) { S.todos.push(t); dessinerTodos(); rate(e); } },
+  'voir-faits': () => { voirFaits = !voirFaits; dessinerTodos(); },
+  routine: d => editerRoutine(S.routines.find(r => r.id === d.id)),
+  'routine-de': d => editerRoutine(null, d.t),
+  'plus-tache': d => { $('d-' + d.p).insertAdjacentHTML('beforeend', ligneTache()); $('d-' + d.p).lastElementChild.firstElementChild.focus(); },
+  'oter-tache': (d, el) => el.parentElement.remove(),
+  calendriers: async () => {
+    fenetre('Agendas suivis', '<p class="sub bloc">Chargement…</p>');
+    try {
+      const l = (await api('calendriers')).calendriers;
+      fenetre('Agendas suivis', l.map((c, i) => `<label class="rang champ"><input type="checkbox" id="cal-${i}" value="${E(c.id)}" ${c.choisi ? 'checked' : ''}>${E(c.nom)}</label>`).join(''), async () => {
+        const ids = [...$('dlg').querySelectorAll('input:checked')].map(x => x.value); if (!ids.length) throw new Error('Choisissez au moins un agenda.');
+        await api('choisirCalendriers', ids); await chargerAgenda();
+      });
+    } catch (e) { $('dlg').close(); rate(e); }
+  },
+  verifier: () => verifier(true),
+  famille: d => editerFamille(S.familles.find(f => f.id === d.id)),
+  appliquer: async (d, el) => {
+    const art = el.closest('article'), choix = [...art.querySelectorAll('[data-cible]:checked')].map(c => ({id: c.dataset.cible, apres: $('x-' + c.dataset.cible).value}));
+    if (!choix.length) return toast('Cochez au moins une version.');
+    if (choix.some(c => !c.apres.trim())) return toast('Un texte coché est vide.');
+    art.querySelectorAll('button').forEach(b => b.disabled = true); el.textContent = 'Mise à jour des PowerPoint…';
+    try { const r = await api('appliquer', d.id, choix); S.propositions = r.propositions; dessinerDiapos(); toast(r.echecs.length ? r.echecs[0] : (r.faits > 1 ? r.faits + ' textes mis à jour.' : 'Texte mis à jour.') + ' Une copie de sauvegarde est dans votre Drive.'); }
+    catch (e) { dessinerDiapos(); rate(e); }
+  },
+  ignorer: async d => { try { Object.assign(S, await api('ignorerProposition', d.id)); dessinerDiapos(); } catch (e) { rate(e); } },
+  'note-todo': (d, el) => { nouveau(d.t, dans(7), d.c); el.disabled = true; el.textContent = 'Ajouté'; },
+  'edit-modele': d => editerModele(modele(d.id)),
+  signature: async () => { try { await api('signature', $('signature').value); S.signature = $('signature').value; toast('Signature enregistrée.'); } catch (e) { rate(e); } },
+  choisir: d => choisir({id: d.id, nom: d.n}),
+  'oter-pj': d => dlg.oter(+d.i),
+  'fermer-dlg': () => $('dlg').close(),
+  'suppr-dlg': () => agir(dlg.supprimer)
+};
+document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (el && el.dataset.a !== 'cocher') actions[el.dataset.a](el.dataset, el); });
+document.addEventListener('change', e => { if (e.target.dataset.a === 'cocher') { const t = S.todos.find(x => x.id === e.target.dataset.id); sauverTodo({...t, fait: e.target.checked, faitLe: Date.now()}); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'reponse') { brouillons[ouvert].texte = e.target.value; controler(); }
+  if (e.target.id === 'cherche') chercher();
+  if (e.target.dataset.membre) dlg.membre(+e.target.dataset.membre, e.target.value);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'cherche') e.preventDefault(); });
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'f-todo') { nouveau($('todo-texte').value.trim(), $('todo-date').value); e.target.reset(); $('todo-texte').focus(); }
+  if (e.target.id === 'f-dlg' && dlg.valider) agir(dlg.valider);
+});
+
+async function actualiser(bavard) {
+  dernier = Date.now(); $('b-actualiser').disabled = true;
+  await Promise.all([chargerMessages(), chargerAgenda()]);
+  await verifier(false);
+  $('b-actualiser').disabled = false;
+  if (bavard) toast('À jour.');
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && dernier && Date.now() - dernier > 300000 && !$('dlg').open) actualiser(); });
+
+setInterval(() => { if (dernier && !document.hidden && !$('dlg').open && !envoi) actualiser(); }, 1800000);
+montrer('messages');
+(async () => {
+  try {
+    const r = await api('charger'); Object.assign(S, r);
+    dessinerTodos(); dessinerDiapos(); dessinerModeles(); dessinerAgenda();
+    if (!r.automatique) toast('La mise à jour automatique n’a pas pu être activée : la to do se mettra à jour à l’ouverture.');
+    actualiser();
+  } catch (e) { $('liste').innerHTML = `<p class="erreur">Impossible de démarrer : ${E(e.message)}</p>`; }
+})();
+}
+</script>
+</body>
+</html>
