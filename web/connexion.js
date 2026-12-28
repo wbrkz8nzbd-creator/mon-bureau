@@ -14,6 +14,7 @@ porte.innerHTML = `<div><h2>Mon bureau</h2><p id="p-texte"></p>
 <form id="p-id"><label for="p-champ">Identifiant client Google</label><input id="p-champ" placeholder="….apps.googleusercontent.com" autocomplete="off" required><button class="p">Enregistrer</button></form>
 <button class="p" id="p-go">Se connecter avec Google</button><p class="erreur" id="p-err" role="alert"></p>
 <p class="sub"><a href="guide.html">Guide de mise en route</a> · <a href="demo.html">Voir la démo</a></p></div>`;
+porte.hidden = !!valide(); /* déjà connecté : ne pas recouvrir le site */
 document.body.append(porte);
 const el = i => document.getElementById(i);
 

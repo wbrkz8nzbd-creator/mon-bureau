@@ -37,14 +37,16 @@ nav button{flex:none;border:0;background:none;padding:8px 16px;white-space:nowra
 nav button:hover{background:#fff8}
 nav button[aria-current=page]{background:#fff;color:var(--fort)}
 .nb:not(:empty){display:inline-block;min-width:24px;margin-left:7px;padding:0 7px;border-radius:99px;background:var(--fort);color:#fff;font-size:14px;line-height:24px;text-align:center}
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:32px 20px 20px}
-.vue{overflow-y:auto;min-height:0;background:#fff;border-radius:28px;scrollbar-color:var(--rose) transparent;scrollbar-width:thin}
-.large{padding:28px 30px 48px;max-width:1000px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);padding:32px 20px 20px}
+.vue{overflow-y:auto;min-height:0;background:#fff;border-radius:28px;scrollbar-color:var(--rose) #fff;scrollbar-width:thin}
+.large{padding:28px 30px 48px;max-width:1060px;margin:auto}
 #v-messages{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:18px;overflow:hidden;background:none;border-radius:0}
-#liste,#lecture{overflow-y:auto;background:#fff;border-radius:28px;scrollbar-color:var(--rose) transparent;scrollbar-width:thin}
+#liste,#lecture{overflow-y:auto;background:#fff;border-radius:28px;scrollbar-color:var(--rose) #fff;scrollbar-width:thin}
 #liste{padding:12px}
 #lecture{padding:26px 28px}
-#v-todo{background:var(--lilas);padding:26px 20px 40px}
+#v-todo{background:var(--lilas);scrollbar-color:#c3aef0 var(--lilas)}
+#todos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 22px;align-items:start}
+#todos>.vide{grid-column:1/-1}
 #v-todo input{border-color:#cfbdf5}
 .tete{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .msg{display:block;width:100%;text-align:left;border:0;border-radius:20px;padding:13px 16px;font-weight:500;margin-bottom:4px}
@@ -71,7 +73,7 @@ small,.sub{font-size:14px;color:var(--sub);font-weight:500}
 .fait{background:#fff9}.fait .t{text-decoration:line-through;color:var(--sub)}
 .retard{color:var(--rouge);font-weight:800}
 .grp{margin:22px 4px 9px}
-.ajout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.ajout{display:grid;grid-template-columns:minmax(0,1fr) 180px auto;gap:8px}
 .jour{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;padding:5px 0}
 .jour>h3{padding-top:14px}
 .ev{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
@@ -99,9 +101,8 @@ label.rang.champ{display:flex}
 #toast button{border:0;color:inherit;background:none;text-decoration:underline}
 #retour{display:none;margin-bottom:14px}
 .todo>.n,.pj button,.tache button{font-size:21px;line-height:1}
-@media(min-width:1120px){#t-todo{display:none}#v-todo{display:block!important;grid-column:2;grid-row:1}}
-@media(max-width:1119px){main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
+.ajout{grid-template-columns:minmax(0,1fr) auto}.ajout #todo-texte{grid-column:1/-1}
 header{padding:10px 14px 6px;justify-content:space-between}nav{flex-basis:100%;order:3}nav button{padding:8px 13px}header button.n{padding-inline:6px;font-size:15px}
 main{padding:24px 10px 10px}
 #v-messages{grid-template-columns:minmax(0,1fr)}
@@ -109,6 +110,7 @@ main{padding:24px 10px 10px}
 #lecture{padding:18px}#retour{display:inline-block}.envoi{bottom:-18px}
 .large{padding:22px 16px 40px}.carte{padding:18px 16px}.modif{padding:14px}.jour{grid-template-columns:minmax(0,1fr)}h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+.vue,#liste,#lecture{clip-path:inset(0 round 28px)}#v-messages{clip-path:none}
 /* Geist en capitales espacées : titres en gras, petits intitulés plus légers */
 h1,h2,h3,nav button,button,.modele,.champ,small,#porte label,#porte .sub{text-transform:uppercase}
 h1{font-size:13px;font-weight:600;letter-spacing:.16em}
@@ -151,14 +153,14 @@ small{font-size:10.5px;font-weight:400;letter-spacing:.1em}
   <section class="vue" id="v-agenda" aria-label="Interventions" hidden><div class="large" id="agenda"><p class="sub">Chargement de l’agenda…</p></div></section>
   <section class="vue" id="v-diapos" aria-label="Diapos" hidden><div class="large" id="diapos"></div></section>
   <section class="vue" id="v-modeles" aria-label="Réponses types" hidden><div class="large" id="modeles"></div></section>
-  <section class="vue" id="v-todo" aria-label="À faire" hidden>
+  <section class="vue" id="v-todo" aria-label="À faire" hidden><div class="large">
     <h2 style="margin-bottom:16px">À faire</h2>
     <form id="f-todo" class="ajout">
       <input id="todo-texte" placeholder="Ajouter une tâche" aria-label="Nouvelle tâche" autocomplete="off" required>
-      <button class="p">Ajouter</button>
       <input id="todo-date" type="date" aria-label="Date de la tâche">
+      <button class="p">Ajouter</button>
     </form>
-    <div id="todos"></div>
+    <div id="todos"></div></div>
   </section>
 </main>
 <dialog id="dlg"></dialog>
@@ -173,7 +175,7 @@ const api = (nom, ...args) => new Promise((ok, ko) =>
 
 const S = {todos: [], modeles: [], routines: [], familles: [], propositions: [], messages: [], evenements: [], signature: ''};
 const brouillons = {};
-let ouvert = null, onglet = 'messages', dlg = null, minuteur = 0, dernier = 0;
+let ouvert = null, dlg = null, minuteur = 0, dernier = 0;
 let etatMsg = 'charge', etatAgenda = 'charge', etatDiapos = '', voirFaits = false, envoi = false;
 
 /* Dates locales */
@@ -196,14 +198,11 @@ const rate = e => toast('Échec : ' + e.message);
 
 /* ---- Navigation ---- */
 function montrer(v) {
-  if (v === 'todo' && matchMedia('(min-width:1120px)').matches) v = 'messages';
-  onglet = v;
   for (const n of ['messages', 'todo', 'agenda', 'diapos', 'modeles']) {
     $('v-' + n).hidden = n !== v;
     n === v ? $('t-' + n).setAttribute('aria-current', 'page') : $('t-' + n).removeAttribute('aria-current');
   }
 }
-matchMedia('(min-width:1120px)').addEventListener('change', () => montrer(onglet));
 
 function compteurs() {
   const n = (id, x) => $(id).textContent = x || '';
@@ -282,8 +281,8 @@ function dessinerTodos() {
   const groupes = [['En retard', t => t.echeance && t.echeance < auj], ['Aujourd’hui', t => t.echeance === auj], ['Dans les 7 jours', t => t.echeance > auj && t.echeance <= sem], ['Plus tard', t => t.echeance > sem], ['Sans date', t => !t.echeance]];
   const ligne = t => `<div class="todo ${t.fait ? 'fait' : ''}"><label><input type="checkbox" data-a="cocher" data-id="${E(t.id)}" ${t.fait ? 'checked' : ''} aria-label="${E(t.texte)}"></label><button class="t" data-a="editer-todo" data-id="${E(t.id)}">${E(t.texte)}<small>${[t.echeance ? `<span class="${!t.fait && t.echeance < auj ? 'retard' : ''}">${fJour(jour(t.echeance))}</span>` : '', t.contexte ? E((t.phase === 'avant' ? 'Avant : ' : t.phase === 'apres' ? 'Après : ' : '') + t.contexte) : ''].filter(Boolean).join(' · ')}</small></button><button class="n" data-a="suppr-todo" data-id="${E(t.id)}" aria-label="Supprimer ${E(t.texte)}">×</button></div>`;
   const faits = S.todos.filter(t => t.fait).sort((a, b) => b.faitLe - a.faitLe);
-  $('todos').innerHTML = (groupes.map(([n, f]) => { const l = ouvertes.filter(f); return l.length ? `<h3 class="grp">${n}</h3>${l.map(ligne).join('')}` : ''; }).join('') || '<p class="vide">' + FLEURS + 'Rien à faire pour l’instant.</p>')
-    + (faits.length ? `<button class="n" data-a="voir-faits" style="margin-top:18px;padding:0">${voirFaits ? 'Masquer' : 'Voir'} les tâches terminées (${faits.length})</button>${voirFaits ? faits.slice(0, 40).map(ligne).join('') : ''}` : '');
+  $('todos').innerHTML = (groupes.map(([n, f]) => { const l = ouvertes.filter(f); return l.length ? `<section><h3 class="grp">${n}</h3>${l.map(ligne).join('')}</section>` : ''; }).join('') || '<p class="vide">' + FLEURS + 'Rien à faire pour l’instant.</p>')
+    + (faits.length ? `<section style="grid-column:1/-1"><button class="n" data-a="voir-faits" style="margin-top:18px;padding:0">${voirFaits ? 'Masquer' : 'Voir'} les tâches terminées (${faits.length})</button>${voirFaits ? faits.slice(0, 40).map(ligne).join('') : ''}</section>` : '');
 }
 async function sauverTodo(t) {
   const i = S.todos.findIndex(x => x.id === t.id), avant = S.todos[i];

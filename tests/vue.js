@@ -6,7 +6,7 @@ await p.route('**/fflate*/**',r=>r.fulfill({contentType:'text/javascript',body:f
 const bureau=async()=>{let p=await mk(1300,860);await p.goto('http://localhost:8123/demo.html');await p.waitForTimeout(1500);await p.screenshot({path:O+'1.png'});
 await p.click('#b-envoyer');await p.waitForTimeout(600);assert.equal(await p.locator('.msg').count(),3);
 await p.fill('#reponse','le {date}');assert(await p.isDisabled('#b-envoyer'));
-await p.fill('#todo-texte','Test');await p.click('#f-todo .p');await p.waitForTimeout(300);assert(await p.locator('.todo',{hasText:'Test'}).count());
+assert(!await p.isVisible('#todos'));await p.click('#t-todo');await p.screenshot({path:O+'t.png'});await p.fill('#todo-texte','Test');await p.click('#f-todo .p');await p.waitForTimeout(300);assert(await p.locator('.todo',{hasText:'Test'}).count());
 await p.locator('.todo input').first().click();
 await p.click('#t-agenda');await p.screenshot({path:O+'2.png'});
 await p.click('text=Créer une routine');await p.fill('#d-apres input','Compte rendu');await p.screenshot({path:O+'5.png'});await p.click('#ok');await p.waitForTimeout(800);assert(!await p.locator('#dlg[open]').count());assert.equal(await p.locator('.ev >> text=Créer une routine').count(),0);
@@ -15,7 +15,7 @@ await p.click('#t-diapos');await p.waitForTimeout(300);await p.screenshot({path:
 await p.click('text=Mettre à jour les versions cochées');await p.waitForTimeout(600);console.log(await p.textContent('#toast'));assert.equal(await p.locator('article').count(),0);
 await p.click('text=Nouvelle intervention');await p.fill('#d-nom','X');await p.fill('#cherche','comm');await p.waitForTimeout(700);await p.locator('#res button').first().click();await p.fill('#cherche','lyc');await p.waitForTimeout(700);await p.locator('#res button').first().click();await p.click('#ok');await p.waitForTimeout(500);assert.equal(await p.locator('#diapos .carte').count(),2);
 await p.click('#t-modeles');await p.locator('#modeles >> text=Modifier').first().click();await p.fill('#cherche','support');await p.waitForTimeout(700);await p.locator('#res button').first().click();await p.click('#ok');await p.waitForTimeout(700);assert(await p.locator('#modeles .pj').count()>=3);
-};const mobile=async()=>{let m=await mk(390,800,'dark');await m.goto('http://localhost:8123/demo.html');await m.waitForTimeout(1500);await m.screenshot({path:O+'m1.png'});await m.locator('.msg').first().click();await m.screenshot({path:O+'m2.png'});await m.click('#t-diapos');await m.screenshot({path:O+'m3.png'});await m.click('#t-todo');assert(await m.isVisible('#todos'));
+};const mobile=async()=>{let m=await mk(390,800,'dark');await m.goto('http://localhost:8123/demo.html');await m.waitForTimeout(1500);await m.screenshot({path:O+'m1.png'});await m.locator('.msg').first().click();await m.screenshot({path:O+'m2.png'});await m.click('#t-diapos');await m.screenshot({path:O+'m3.png'});await m.click('#t-todo');await m.screenshot({path:O+'m4.png'});assert(await m.isVisible('#todos'));
 console.log('débord',await m.evaluate(()=>document.documentElement.scrollWidth));
 };const guide=async()=>{let g=await mk(1200,900);await g.goto('http://localhost:8123/');await g.waitForTimeout(1800);await g.screenshot({path:O+'g.png',fullPage:true});console.log(await g.locator('button:disabled').count());
 };const r=await Promise.allSettled([bureau(),mobile(),guide()]);r.forEach((x,i)=>x.reason&&console.log(i,x.reason.stack.split('\n').slice(0,6).join('\n')));process.exitCode=r.some(x=>x.reason)?1:0;
