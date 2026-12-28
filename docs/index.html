@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; connect-src 'self' https://*.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
 <title>Mon bureau</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--fond:#ffeaf1;--ink:#4a2140;--sub:#79546c;--plan:#fff3f7;--ligne:#f6cfdd;--rose:#ffc2d6;--fort:#c42d68;--lilas:#e9dfff;--rouge:#b3203f;--titre:"Fredoka","Quicksand",system-ui,sans-serif}
+:root{color-scheme:light;--bg:#fff;--fond:#ffeaf1;--ink:#4a2140;--sub:#79546c;--plan:#fff3f7;--ligne:#f6cfdd;--rose:#ffc2d6;--fort:#c42d68;--lilas:#e9dfff;--rouge:#b3203f;--titre:"DM Serif Display",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--fond);color:var(--ink);font:500 16px/1.5 "Nunito",system-ui,sans-serif;display:flex;flex-direction:column}
+body{margin:0;background:var(--fond);color:var(--ink);font:500 16px/1.5 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column}
 button,input,textarea,select{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 18px;border:2px solid var(--ligne);border-radius:99px;background:#fff;cursor:pointer;font-weight:700;transition:background .15s,transform .15s}
 button:hover{background:#ffe3ec}
@@ -28,9 +28,9 @@ textarea{resize:vertical;line-height:1.6}
 input[type=checkbox]{appearance:none;width:26px;height:26px;margin:0;flex:none;border:2px solid #dc8fae;border-radius:50%;background:#fff center/16px no-repeat;cursor:pointer}
 input[type=checkbox]:checked{background-color:var(--fort);border-color:var(--fort);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
-h1,h2,h3{font-family:var(--titre);font-weight:500}
-h1{font-size:25px;white-space:nowrap;display:flex;align-items:center;gap:10px}h1 svg{width:46px;height:34px}
-h2{font-size:30px;line-height:1.15}h3{font-size:18px}
+h1,h2{font-family:var(--titre);font-weight:400}h3{font-weight:700}
+h1{font-size:28px;white-space:nowrap}
+h2{font-size:33px;line-height:1.15}h3{font-size:17px}
 header{position:relative;z-index:2;display:flex;align-items:center;gap:8px 26px;padding:12px 24px 8px;background:var(--rose);flex:none;flex-wrap:wrap}
 header::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:14px;background:radial-gradient(circle at 14px 0,var(--rose) 13.5px,transparent 14px) repeat-x 0 0/28px 14px;pointer-events:none}
 nav{display:flex;gap:4px;flex:1;overflow-x:auto;padding:3px;scrollbar-width:none}
@@ -99,6 +99,7 @@ label.rang.champ{display:flex}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:6px 12px 6px 24px;display:flex;gap:10px;align-items:center;min-height:52px;width:max-content;max-width:calc(100vw - 24px);z-index:9;font-weight:600}
 #toast button{border:0;color:inherit;background:none;text-decoration:underline}
 #retour{display:none;margin-bottom:14px}
+.todo>.n,.pj button,.tache button{font-size:21px;line-height:1}
 @media(min-width:1120px){#t-todo{display:none}#v-todo{display:block!important;grid-column:2;grid-row:1}}
 @media(max-width:1119px){main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
@@ -113,15 +114,14 @@ main{padding:24px 10px 10px}
 #porte::before,#porte::after{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cdefs%3E%3Cg id='f'%3E%3Cg id='p'%3E%3Cellipse cy='-19' rx='11' ry='15'/%3E%3Cellipse cy='19' rx='11' ry='15'/%3E%3C/g%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(120)'/%3E%3Ccircle r='10' fill='%23ffd77a'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' x='60' y='60' fill='%23fff'/%3E%3Cuse href='%23f' fill='%23e3d5ff' transform='translate(195 120) scale(.7)'/%3E%3Cuse href='%23f' fill='%23ff9dbe' transform='translate(85 200) scale(.85) rotate(20)'/%3E%3C/svg%3E")}
 #porte::after{display:none}
 #porte>div{position:relative;z-index:1;background:#fff;border-radius:36px;padding:36px 34px 28px;width:min(460px,100%);display:grid;gap:14px;text-align:center}
-#porte>div>svg{width:120px;height:88px;margin:-82px auto 0}
-#porte h2{font-size:38px}#porte form{display:grid;gap:10px;text-align:left}#porte label{font-weight:700}
+#porte h2{font-size:42px}#porte form{display:grid;gap:10px;text-align:left}#porte label{font-weight:700}
 #porte .p{min-height:52px;font-size:17px}#porte .erreur{padding:0}#porte .erreur:empty{display:none}#porte a{color:var(--fort)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="noeud" viewBox="0 0 120 88"><path d="M52 50C40 60 34 72 30 85l13-5 8 7c3-14 6-24 9-32z" fill="#d94a80"/><path d="M68 50c12 10 18 22 22 35l-13-5-8 7c-3-14-6-24-9-32z" fill="#d94a80"/><path d="M58 40C44 18 20 4 9 11-2 19 0 58 10 64c11 6 36-6 48-20z" fill="#f0709d"/><path d="M62 40C76 18 100 4 111 11c11 8 9 47-1 53-11 6-36-6-48-20z" fill="#f0709d"/><path d="M54 40C40 30 28 25 17 26M54 44c-13 2-24 6-34 13M66 40c14-10 26-15 37-14M66 44c13 2 24 6 34 13" stroke="#d94a80" stroke-width="3.5" stroke-linecap="round" fill="none"/><rect x="48" y="29" width="24" height="27" rx="10" fill="#c42d68"/></symbol><symbol id="fleurs" viewBox="0 0 120 96"><path d="M60 94V48M34 94c0-14-3-22-8-30M88 94c0-12 3-20 7-26" stroke="#7cc4a2" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M60 80c8-12 17-13 21-11-2 8-11 13-21 11zM34 88c-9-8-17-8-20-5 4 7 12 9 20 5z" fill="#a5dcc1"/><g transform="translate(60 32) scale(1)" fill="#ffa9c5"><ellipse cy="-17" rx="10" ry="14" transform="rotate(0)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(60)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(120)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(180)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(240)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(300)"/><circle r="9" fill="#ffd77a"/></g><g transform="translate(24 56) scale(0.68)" fill="#cdb8fa"><ellipse cy="-17" rx="10" ry="14" transform="rotate(0)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(60)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(120)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(180)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(240)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(300)"/><circle r="9" fill="#ffd77a"/></g><g transform="translate(97 60) scale(0.68)" fill="#ffc79c"><ellipse cy="-17" rx="10" ry="14" transform="rotate(0)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(60)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(120)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(180)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(240)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(300)"/><circle r="9" fill="#ffd77a"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fleurs" viewBox="0 0 120 96"><path d="M60 94V48M34 94c0-14-3-22-8-30M88 94c0-12 3-20 7-26" stroke="#7cc4a2" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M60 80c8-12 17-13 21-11-2 8-11 13-21 11zM34 88c-9-8-17-8-20-5 4 7 12 9 20 5z" fill="#a5dcc1"/><g transform="translate(60 32) scale(1)" fill="#ffa9c5"><ellipse cy="-17" rx="10" ry="14" transform="rotate(0)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(60)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(120)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(180)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(240)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(300)"/><circle r="9" fill="#ffd77a"/></g><g transform="translate(24 56) scale(0.68)" fill="#cdb8fa"><ellipse cy="-17" rx="10" ry="14" transform="rotate(0)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(60)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(120)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(180)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(240)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(300)"/><circle r="9" fill="#ffd77a"/></g><g transform="translate(97 60) scale(0.68)" fill="#ffc79c"><ellipse cy="-17" rx="10" ry="14" transform="rotate(0)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(60)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(120)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(180)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(240)"/><ellipse cy="-17" rx="10" ry="14" transform="rotate(300)"/><circle r="9" fill="#ffd77a"/></g></symbol></svg>
 <header>
-  <h1><svg aria-hidden="true"><use href="#noeud"/></svg>Mon bureau</h1>
+  <h1>Mon bureau</h1>
   <nav aria-label="Sections">
     <button id="t-messages" data-a="onglet" data-v="messages">Messages<span class="nb" id="n-messages"></span></button>
     <button id="t-todo" data-a="onglet" data-v="todo">À faire<span class="nb" id="n-todo"></span></button>
@@ -236,7 +236,7 @@ function dessinerLecture() {
     <textarea id="reponse" class="bloc" rows="11" aria-label="Texte de la réponse">${E(b.texte)}</textarea>
     <div class="rang bloc">${b.pieces.map((p, i) => `<span class="pj">${E(p.nom)}<button data-a="retirer" data-i="${i}" aria-label="Retirer ${E(p.nom)}">×</button></span>`).join('')}<button class="puce" data-a="joindre">Joindre un fichier</button></div>
     <p class="erreur" id="trou" style="padding-inline:0" hidden></p>
-    <div class="rang bloc envoi"><button class="p" data-a="envoyer" id="b-envoyer">Envoyer</button><button data-a="mail-todo">Ajouter à ma to do</button><button class="n" data-a="masquer">Pas de réponse nécessaire</button></div>`;
+    <div class="rang bloc envoi"><button class="p" data-a="envoyer" id="b-envoyer">Envoyer</button><button data-a="mail-todo">Ajouter à ma to do</button><button class="n" data-a="masquer">Rien à répondre</button></div>`;
   controler();
 }
 function controler() {

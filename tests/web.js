@@ -15,7 +15,7 @@ const evs=[{id:'e1',status:'confirmed',summary:'Formation journée X',start:{dat
 await c.route(/googleapis\.com/,async r=>{const q=r.request(),u=new URL(q.url()),p=u.pathname,m=q.method();
  const H={'access-control-allow-origin':'*','access-control-allow-headers':'*, authorization, content-type','access-control-allow-methods':'*','access-control-expose-headers':'Location'};
  const J=(o,s=200,h={})=>r.fulfill({status:s,headers:{...H,...h},contentType:'application/json',body:JSON.stringify(o)});
- if(u.hostname.startsWith('fonts'))return r.abort();if(m==='OPTIONS')return r.fulfill({status:204,headers:H});
+ if(u.hostname.startsWith('fonts'))return r.continue();if(m==='OPTIONS')return r.fulfill({status:204,headers:H});
  if(expire)return J({error:{message:'x'}},401);
  if(!p.includes('/session/'))assert.equal(q.headers().authorization,'Bearer JETON');
  let x;

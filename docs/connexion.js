@@ -10,7 +10,7 @@ const idClient = () => ID_CLIENT || lire(localStorage, 'mb-client');
 
 const porte = document.createElement('div');
 porte.id = 'porte';
-porte.innerHTML = `<div><svg aria-hidden="true"><use href="#noeud"/></svg><h2>Mon bureau</h2><p id="p-texte"></p>
+porte.innerHTML = `<div><h2>Mon bureau</h2><p id="p-texte"></p>
 <form id="p-id"><label for="p-champ">Identifiant client Google</label><input id="p-champ" placeholder="….apps.googleusercontent.com" autocomplete="off" required><button class="p">Enregistrer</button></form>
 <button class="p" id="p-go">Se connecter avec Google</button><p class="erreur" id="p-err" role="alert"></p>
 <p class="sub"><a href="guide.html">Guide de mise en route</a> · <a href="demo.html">Voir la démo</a></p></div>`;
