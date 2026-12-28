@@ -112,16 +112,16 @@ main{padding:24px 10px 10px}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 /* Geist en capitales espacées : titres en gras, petits intitulés plus légers */
 h1,h2,h3,nav button,button,.modele,.champ,small,#porte label,#porte .sub{text-transform:uppercase}
-h1{font-size:20px;font-weight:700;letter-spacing:.16em}
-h2{font-size:23px;font-weight:700;letter-spacing:.12em;line-height:1.3}
-h3{font-size:14px;font-weight:600;letter-spacing:.1em;line-height:1.45}
-button{font-size:13px;font-weight:600;letter-spacing:.1em}
-nav button{font-size:13px;font-weight:500;letter-spacing:.12em}nav button[aria-current=page]{font-weight:700}
-.nb{letter-spacing:0;font-weight:600}
-.puce{font-size:12.5px;font-weight:500}button.n{font-weight:400}
-.modele{font-size:12px;font-weight:500;letter-spacing:.1em;padding:3px 12px}
-small{font-size:12px;font-weight:400;letter-spacing:.1em}
-.champ{font-size:13px;font-weight:400;letter-spacing:.1em}
+h1{font-size:16px;font-weight:700;letter-spacing:.16em}
+h2{font-size:17px;font-weight:700;letter-spacing:.12em;line-height:1.3}
+h3{font-size:12px;font-weight:600;letter-spacing:.1em;line-height:1.45}
+button{font-size:11px;font-weight:600;letter-spacing:.1em}
+nav button{font-size:11px;font-weight:500;letter-spacing:.12em}nav button[aria-current=page]{font-weight:700}
+.nb{font-size:12px;min-width:21px;line-height:21px;padding:0 6px;letter-spacing:0;font-weight:600}
+.puce{min-height:36px;font-size:10.5px;font-weight:500}button.n{font-weight:400}
+.modele{font-size:10.5px;font-weight:500;letter-spacing:.1em;padding:3px 12px}
+small{font-size:10.5px;font-weight:400;letter-spacing:.1em}
+.champ{font-size:11px;font-weight:400;letter-spacing:.1em}
 .champ>input,.champ>textarea{font-size:16px;font-weight:400;letter-spacing:0;text-transform:none}
 /* Le contenu à lire reste en minuscules */
 .msg,.todo .t,.res button{font-size:15.5px;font-weight:400;letter-spacing:0;text-transform:none}
@@ -130,15 +130,15 @@ small{font-size:12px;font-weight:400;letter-spacing:.1em}
 .sub{font-weight:400}.retard{font-weight:600}.erreur,#toast{font-weight:500}
 .todo>.n,.pj button,.tache button{font-size:21px;letter-spacing:0}
 .jour{grid-template-columns:132px minmax(0,1fr)}
-@media(max-width:760px){h1{font-size:18px}h2{font-size:19px}nav button{font-size:12.5px}header button.n{font-size:12px}.jour{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){h1{font-size:15px}h2{font-size:15.5px}nav button{font-size:11px}header button.n{font-size:10.5px}.puce{min-height:40px}.jour{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1180px) and (min-width:761px){header{column-gap:12px}nav button{padding-inline:11px;letter-spacing:.1em}}
 #porte{position:fixed;inset:0;z-index:8;background:var(--rose);display:grid;place-items:center;padding:20px;overflow:auto}
 #porte::before,#porte::after{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cdefs%3E%3Cg id='f'%3E%3Cg id='p'%3E%3Cellipse cy='-19' rx='11' ry='15'/%3E%3Cellipse cy='19' rx='11' ry='15'/%3E%3C/g%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(120)'/%3E%3Ccircle r='10' fill='%23ffd77a'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' x='60' y='60' fill='%23fff'/%3E%3Cuse href='%23f' fill='%23e3d5ff' transform='translate(195 120) scale(.7)'/%3E%3Cuse href='%23f' fill='%23ff9dbe' transform='translate(85 200) scale(.85) rotate(20)'/%3E%3C/svg%3E")}
 #porte::after{display:none}
 #porte>div{position:relative;z-index:1;background:#fff;border-radius:36px;padding:36px 34px 28px;width:min(460px,100%);display:grid;gap:14px;text-align:center}
-#porte h2{font-size:28px}#porte form{display:grid;gap:10px;text-align:left}#porte label{font-size:13px;font-weight:400;letter-spacing:.1em}
-#porte .p{min-height:52px;font-size:14px}#porte .erreur{padding:0}#porte .erreur:empty{display:none}#porte a{color:var(--fort)}
-#porte .sub{font-size:12px;letter-spacing:.1em}
+#porte h2{font-size:21px}#porte form{display:grid;gap:10px;text-align:left}#porte label{font-size:11px;font-weight:400;letter-spacing:.1em}
+#porte .p{min-height:52px;font-size:12px}#porte .erreur{padding:0}#porte .erreur:empty{display:none}#porte a{color:var(--fort)}
+#porte .sub{font-size:10.5px;letter-spacing:.1em}
 </style>
 </head>
 <body>

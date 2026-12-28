@@ -111,16 +111,16 @@ main{padding:24px 10px 10px}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 /* Geist en capitales espacées : titres en gras, petits intitulés plus légers */
 h1,h2,h3,nav button,button,.modele,.champ,small,#porte label,#porte .sub{text-transform:uppercase}
-h1{font-size:20px;font-weight:700;letter-spacing:.16em}
-h2{font-size:23px;font-weight:700;letter-spacing:.12em;line-height:1.3}
-h3{font-size:14px;font-weight:600;letter-spacing:.1em;line-height:1.45}
-button{font-size:13px;font-weight:600;letter-spacing:.1em}
-nav button{font-size:13px;font-weight:500;letter-spacing:.12em}nav button[aria-current=page]{font-weight:700}
-.nb{letter-spacing:0;font-weight:600}
-.puce{font-size:12.5px;font-weight:500}button.n{font-weight:400}
-.modele{font-size:12px;font-weight:500;letter-spacing:.1em;padding:3px 12px}
-small{font-size:12px;font-weight:400;letter-spacing:.1em}
-.champ{font-size:13px;font-weight:400;letter-spacing:.1em}
+h1{font-size:16px;font-weight:700;letter-spacing:.16em}
+h2{font-size:17px;font-weight:700;letter-spacing:.12em;line-height:1.3}
+h3{font-size:12px;font-weight:600;letter-spacing:.1em;line-height:1.45}
+button{font-size:11px;font-weight:600;letter-spacing:.1em}
+nav button{font-size:11px;font-weight:500;letter-spacing:.12em}nav button[aria-current=page]{font-weight:700}
+.nb{font-size:12px;min-width:21px;line-height:21px;padding:0 6px;letter-spacing:0;font-weight:600}
+.puce{min-height:36px;font-size:10.5px;font-weight:500}button.n{font-weight:400}
+.modele{font-size:10.5px;font-weight:500;letter-spacing:.1em;padding:3px 12px}
+small{font-size:10.5px;font-weight:400;letter-spacing:.1em}
+.champ{font-size:11px;font-weight:400;letter-spacing:.1em}
 .champ>input,.champ>textarea{font-size:16px;font-weight:400;letter-spacing:0;text-transform:none}
 /* Le contenu à lire reste en minuscules */
 .msg,.todo .t,.res button{font-size:15.5px;font-weight:400;letter-spacing:0;text-transform:none}
@@ -129,7 +129,7 @@ small{font-size:12px;font-weight:400;letter-spacing:.1em}
 .sub{font-weight:400}.retard{font-weight:600}.erreur,#toast{font-weight:500}
 .todo>.n,.pj button,.tache button{font-size:21px;letter-spacing:0}
 .jour{grid-template-columns:132px minmax(0,1fr)}
-@media(max-width:760px){h1{font-size:18px}h2{font-size:19px}nav button{font-size:12.5px}header button.n{font-size:12px}.jour{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){h1{font-size:15px}h2{font-size:15.5px}nav button{font-size:11px}header button.n{font-size:10.5px}.puce{min-height:40px}.jour{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1180px) and (min-width:761px){header{column-gap:12px}nav button{padding-inline:11px;letter-spacing:.1em}}
 </style>
 </head>
